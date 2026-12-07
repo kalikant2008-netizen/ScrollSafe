@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScrollSafe</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-container">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="ScrollSafe" class="brand-icon" />
+          <div>
+            <h1 class="brand-title">ScrollSafe</h1>
+            <p class="brand-subtitle">Local ML Feed Filter</p>
+          </div>
+        </div>
+        <div id="backend-status" class="status-pill status-offline">
+          <span class="status-dot"></span>
+          <span id="status-text">Checking...</span>
+        </div>
+      </header>
+
+      <section class="card toggle-card">
+        <div>
+          <div class="card-label">Real-Time Protection</div>
+          <div id="enabled-subtext" class="card-subtext">Active on supported feeds</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabled-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="card wellbeing-card">
+        <div class="wellbeing-top">
+          <div>
+            <div class="card-label">Feed Wellbeing (EMA)</div>
+            <div class="score-row">
+              <span id="ema-score" class="ema-score">100</span>
+              <span class="ema-max">/ 100</span>
+            </div>
+          </div>
+          <div class="wellbeing-right">
+            <span id="trend-badge" class="trend-badge trend-stable">Stable</span>
+            <button id="reset-btn" type="button" class="reset-btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="ema-bar" class="progress-fill" style="width: 100%"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="posts-scanned">0</span>
+            <span class="stat-label">Scanned</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="posts-blurred">0</span>
+            <span class="stat-label">Blurred</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">Filter Sensitivity</div>
+        <div class="segmented-control" id="sensitivity-group">
+          <button type="button" class="seg-btn" data-value="low">Low</button>
+          <button type="button" class="seg-btn active" data-value="medium">Medium</button>
+          <button type="button" class="seg-btn" data-value="high">High</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">Blocked Keywords</div>
+        <p class="card-hint">Catches exact, leetspeak, and fuzzy spelling variations.</p>
+        <form id="keyword-form" class="keyword-form">
+          <input
+            type="text"
+            id="keyword-input"
+            placeholder="e.g. spoilers, crypto, politics"
+            autocomplete="off"
+          />
+          <button type="submit" class="add-btn">Add</button>
+        </form>
+        <div id="keyword-chips" class="chips-container"></div>
+      </section>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

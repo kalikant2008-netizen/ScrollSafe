@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "ScrollSafe",
+  "version": "1.0.0",
+  "description": "Real-time local ML content filter and feed wellbeing tracker powered by FastAPI and scikit-learn.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.reddit.com/*",
+        "*://x.com/*",
+        "*://*.twitter.com/*",
+        "*://news.ycombinator.com/*",
+        "*://*.youtube.com/*",
+        "http://127.0.0.1:*/*",
+        "http://localhost:*/*",
+        "file:///*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

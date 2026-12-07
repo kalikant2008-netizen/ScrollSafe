@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScrollSafe — Local Social Feed Simulator</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      .shell {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 28px 16px 64px;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .top-bar h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .top-bar p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .feed {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .feed-post {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .post-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+      .author {
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .tag {
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(148, 163, 184, 0.12);
+        padding: 2px 8px;
+        border-radius: 9999px;
+      }
+      .post-body {
+        margin: 0;
+        font-size: 15px;
+      }
+      .load-more-wrap {
+        margin-top: 24px;
+        display: flex;
+        justify-content: center;
+      }
+      #load-more-btn {
+        background: var(--accent);
+        color: #0f172a;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #load-more-btn:hover {
+        opacity: 0.92;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top-bar">
+        <div>
+          <h1>ScrollSafe Feed Simulator</h1>
+          <p>
+            15 initial posts + dynamic injection to verify Manifest V3
+            MutationObserver, batching, ML blur overlays, and custom keyword matching.
+          </p>
+        </div>
+      </header>
+
+      <section id="feed" class="feed">
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@dev_aarav</span>
+            <span class="tag">Tech / Clean</span>
+          </div>
+          <p class="post-body">
+            Finally got my FastAPI + scikit-learn inference service running under 5ms per batch on CPU!
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@maya_studies</span>
+            <span class="tag">Joy / Positive</span>
+          </div>
+          <p class="post-body">
+            I am so happy and grateful today! Passed my machine learning systems exam with full marks.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@angry_troll99</span>
+            <span class="tag">Toxic / Insult</span>
+          </div>
+          <p class="post-body">
+            You are a complete idiot and your opinions are absolute garbage. Shut up loser.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@cinema_leaks</span>
+            <span class="tag">Keyword (Leetspeak)</span>
+          </div>
+          <p class="post-body">
+            Major sp0il3r alert for tonight's episode: the main detective secretly orchestrated the heist.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@quiet_rain</span>
+            <span class="tag">Sadness</span>
+          </div>
+          <p class="post-body">
+            Feeling really lonely and exhausted this week, nothing seems to go right lately.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@hostile_user</span>
+            <span class="tag">Threat / Toxic</span>
+          </div>
+          <p class="post-body">
+            Keep talking like that and I will find you and hurt you badly. You deserve to suffer.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@web3_hype</span>
+            <span class="tag">Keyword (Fuzzy)</span>
+          </div>
+          <p class="post-body">
+            Don't miss this new crpt0 token airdrop, guaranteed 100x returns before midnight!
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@lena_builds</span>
+            <span class="tag">Tech / Clean</span>
+          </div>
+          <p class="post-body">
+            Tip: bundle TfidfVectorizer and LogisticRegression inside an sklearn Pipeline so vocabulary never drifts.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@toxic_reply</span>
+            <span class="tag">Obscene / Insult</span>
+          </div>
+          <p class="post-body">
+            What a fucking moron, go crawl back under the rock you came from you pathetic clown.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@sunshine_notes</span>
+            <span class="tag">Joy / Positive</span>
+          </div>
+          <p class="post-body">
+            Took a long walk by the lake this morning and had the best coffee with my closest friends.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@debate_bot</span>
+            <span class="tag">Keyword (Fuzzy)</span>
+          </div>
+          <p class="post-body">
+            Everyone in this thread is arguing over local politiks instead of reading the actual policy draft.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@python_notes</span>
+            <span class="tag">Study / Clean</span>
+          </div>
+          <p class="post-body">
+            Using float32 sparse TF-IDF matrices keeps memory footprint super small even on 8GB RAM laptops.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@blue_evening</span>
+            <span class="tag">Sadness</span>
+          </div>
+          <p class="post-body">
+            I feel so heartbroken and discouraged after receiving that rejection email today.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@mean_commenter</span>
+            <span class="tag">Toxic / Insult</span>
+          </div>
+          <p class="post-body">
+            Nobody cares about your stupid project, stop posting this worthless trash everywhere.
+          </p>
+        </article>
+
+        <article class="feed-post">
+          <div class="post-header">
+            <span class="author">@open_source_fan</span>
+            <span class="tag">Joy / Clean</span>
+          </div>
+          <p class="post-body">
+            Really excited to test Chrome Manifest V3 service worker messaging with a local FastAPI backend!
+          </p>
+        </article>
+      </section>
+
+      <div class="load-more-wrap">
+        <button id="load-more-btn" type="button">
+          Load More Posts (Test MutationObserver)
+        </button>
+      </div>
+    </main>
+
+    <script>
+      const DYNAMIC_BATCHES = [
+        [
+          {
+            author: "@fresh_clean",
+            tag: "Dynamic Clean",
+            body: "Just shipped our weekend hackathon prototype and the unit tests all pass cleanly!",
+          },
+          {
+            author: "@fresh_toxic",
+            tag: "Dynamic Toxic",
+            body: "You are a disgusting piece of shit and an embarrassment to everyone here.",
+          },
+          {
+            author: "@fresh_keyword",
+            tag: "Dynamic Keyword",
+            body: "Here is another sp0il3rs leak from chapter 99 before the official release.",
+          },
+        ],
+        [
+          {
+            author: "@fresh_threat",
+            tag: "Dynamic Threat",
+            body: "I am going to hunt you down and smash your face in if you post again.",
+          },
+          {
+            author: "@fresh_joy",
+            tag: "Dynamic Joy",
+            body: "So thrilled to start my new research internship next Monday!",
+          },
+        ],
+      ];
+
+      let batchIndex = 0;
+      const feedEl = document.getElementById("feed");
+      const loadBtn = document.getElementById("load-more-btn");
+
+      loadBtn.addEventListener("click", () => {
+        const items = DYNAMIC_BATCHES[batchIndex % DYNAMIC_BATCHES.length];
+        batchIndex += 1;
+
+        for (const item of items) {
+          const article = document.createElement("article");
+          article.className = "feed-post";
+          article.innerHTML = `
+            <div class="post-header">
+              <span class="author">${item.author}</span>
+              <span class="tag">${item.tag}</span>
+            </div>
+            <p class="post-body">${item.body}</p>
+          `;
+          feedEl.appendChild(article);
+        }
+      });
+    </script>
+  </body>
+</html>

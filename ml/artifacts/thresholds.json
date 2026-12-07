@@ -1,0 +1,8 @@
+{
+  "toxic": 0.68,
+  "obscene": 0.66,
+  "threat": 0.78,
+  "insult": 0.68,
+  "joy": 0.5,
+  "sadness": 0.48
+}
